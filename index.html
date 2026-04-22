@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>무역서신 한글 해석 따라쓰기</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0e0e12;
+  --s1: #14141a;
+  --s2: #1a1a22;
+  --s3: #22222e;
+  --border: #2e2e3e;
+  --accent: #c8a96e;
+  --blue: #6e9ec8;
+  --text: #e2ddd6;
+  --muted: #6b6878;
+  --correct: #6ec89e;
+  --wrong: #c86e6e;
+  --pending: #6e9ec8;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Noto Serif KR',serif;}
+
+/* Layout */
+.wrap{display:flex;height:100vh;overflow:hidden;}
+
+/* Sidebar */
+.sb{width:250px;flex-shrink:0;background:var(--s1);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden;}
+.sb-head{padding:20px 18px 16px;border-bottom:1px solid var(--border);}
+.sb-title{font-size:13px;font-weight:600;color:var(--accent);line-height:1.4;}
+.sb-sub{font-family:'Noto Sans SC',sans-serif;font-size:10px;color:var(--muted);margin-top:3px;letter-spacing:.5px;}
+.sb-list{flex:1;overflow-y:auto;padding:8px 0;}
+.sb-list::-webkit-scrollbar{width:3px;}
+.sb-list::-webkit-scrollbar-thumb{background:var(--border);}
+.sb-item{display:flex;align-items:center;gap:8px;padding:8px 18px;cursor:pointer;border-left:2px solid transparent;transition:all .15s;font-size:11px;color:var(--muted);line-height:1.35;}
+.sb-item:hover{background:var(--s2);color:var(--text);}
+.sb-item.on{border-left-color:var(--accent);background:var(--s2);color:var(--accent);}
+.sb-num{font-family:'IBM Plex Mono',monospace;font-size:9px;width:16px;flex-shrink:0;}
+.sb-dot{margin-left:auto;width:6px;height:6px;border-radius:50%;flex-shrink:0;background:var(--border);}
+.sb-dot.done{background:var(--correct);}
+.sb-dot.part{background:var(--accent);}
+
+/* Main */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;}
+
+/* Top bar */
+.topbar{display:flex;align-items:center;gap:16px;padding:14px 28px;border-bottom:1px solid var(--border);background:var(--s1);flex-shrink:0;}
+.lesson-name{font-size:13px;font-weight:600;color:var(--text);}
+.lesson-zh{font-family:'Noto Sans SC',sans-serif;font-size:11px;color:var(--muted);margin-left:4px;}
+.topbar-right{margin-left:auto;display:flex;align-items:center;gap:12px;}
+.prog-text{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);}
+.prog-bar{width:100px;height:3px;background:var(--s3);border-radius:2px;overflow:hidden;}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--accent));border-radius:2px;transition:width .4s;}
+
+/* Content area */
+.content{flex:1;overflow-y:auto;padding:28px 32px 80px;}
+.content::-webkit-scrollbar{width:4px;}
+.content::-webkit-scrollbar-thumb{background:var(--border);}
+
+/* Nav arrows */
+.nav-row{display:flex;align-items:center;gap:10px;margin-bottom:24px;}
+.nav-btn{padding:6px 16px;border:1px solid var(--border);background:transparent;color:var(--muted);font-family:'Noto Serif KR',serif;font-size:11px;border-radius:2px;cursor:pointer;transition:all .15s;}
+.nav-btn:hover:not(:disabled){background:var(--s2);color:var(--text);border-color:var(--blue);}
+.nav-btn:disabled{opacity:.25;cursor:not-allowed;}
+.nav-info{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);}
+.nav-spacer{flex:1;}
+
+/* Mode toggle */
+.mode-btns{display:flex;gap:6px;margin-bottom:22px;}
+.mode-btn{padding:5px 14px;border:1px solid var(--border);border-radius:2px;background:transparent;color:var(--muted);font-size:11px;font-family:'Noto Serif KR',serif;cursor:pointer;transition:all .15s;}
+.mode-btn:hover{background:var(--s2);color:var(--text);}
+.mode-btn.on{background:var(--s3);border-color:var(--accent);color:var(--accent);}
+
+/* Sentence card */
+.s-card{background:var(--s1);border:1px solid var(--border);border-radius:3px;margin-bottom:14px;overflow:hidden;transition:border-color .3s;}
+.s-card.done-c{border-color:var(--correct);}
+.s-card.done-p{border-color:var(--accent);}
+
+.s-head{padding:14px 18px 12px;border-bottom:1px solid var(--border);background:var(--s2);}
+.s-num{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--muted);margin-bottom:6px;letter-spacing:1px;}
+
+/* Original Chinese — shown in typing mode */
+.zh-original{font-family:'Noto Sans SC',sans-serif;font-size:17px;font-weight:400;line-height:1.8;color:var(--text);letter-spacing:.5px;}
+
+/* Korean hint */
+.ko-hint{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.6;font-style:italic;}
+.ko-hint.hidden{display:none;}
+
+/* Char display for typing mode */
+.char-row{display:flex;flex-wrap:wrap;gap:0;padding:14px 18px;min-height:56px;align-items:flex-start;font-family:'Noto Sans SC',sans-serif;font-size:18px;line-height:2.0;letter-spacing:.5px;}
+.ch{display:inline;position:relative;}
+.ch.correct{color:var(--correct);}
+.ch.wrong{color:var(--wrong);text-decoration:underline;text-decoration-color:var(--wrong);}
+.ch.pending{color:var(--muted);}
+.ch.cursor::after{content:'';display:inline-block;width:2px;height:1.1em;background:var(--blue);margin-left:1px;vertical-align:text-bottom;animation:blink .9s step-end infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
+
+/* Input area */
+.input-area{padding:0 18px 14px;display:flex;align-items:center;gap:10px;}
+.zh-input{flex:1;background:var(--s3);border:1px solid var(--border);border-radius:2px;color:var(--text);font-family:'Noto Sans SC',sans-serif;font-size:15px;padding:8px 12px;outline:none;transition:border-color .2s;letter-spacing:.5px;}
+.zh-input:focus{border-color:var(--blue);}
+.zh-input.complete{border-color:var(--correct);}
+.btn-clear{padding:7px 12px;border:1px solid var(--border);background:transparent;color:var(--muted);font-size:11px;border-radius:2px;cursor:pointer;transition:all .15s;white-space:nowrap;}
+.btn-clear:hover{background:var(--s3);color:var(--text);}
+
+/* Stats row */
+.stats-row{display:flex;gap:16px;padding:8px 18px 12px;border-top:1px solid var(--border);}
+.stat{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);}
+.stat span{color:var(--text);}
+.stat.c span{color:var(--correct);}
+.stat.w span{color:var(--wrong);}
+
+/* Blind mode: answer hidden, user types from memory */
+.blind-prompt{padding:14px 18px;font-family:'Noto Sans SC',sans-serif;font-size:13px;color:var(--muted);border-bottom:1px solid var(--border);}
+
+/* Result badge */
+.result-badge{display:none;padding:4px 12px;border-radius:10px;font-size:11px;font-family:'IBM Plex Mono',monospace;margin-left:auto;}
+.result-badge.show{display:inline-block;}
+.result-badge.perfect{background:rgba(110,200,158,.15);color:var(--correct);border:1px solid rgba(110,200,158,.3);}
+.result-badge.good{background:rgba(200,169,110,.15);color:var(--accent);border:1px solid rgba(200,169,110,.3);}
+.result-badge.retry{background:rgba(200,110,110,.15);color:var(--wrong);border:1px solid rgba(200,110,110,.3);}
+
+/* Batch controls */
+.batch-row{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap;}
+.bbtn{padding:7px 16px;border:1px solid var(--border);border-radius:2px;background:var(--s1);color:var(--muted);font-size:11px;font-family:'Noto Serif KR',serif;cursor:pointer;transition:all .15s;}
+.bbtn:hover{background:var(--s2);color:var(--text);border-color:var(--blue);}
+.bbtn.pri{background:var(--accent);border-color:var(--accent);color:#0e0e12;font-weight:600;}
+.bbtn.pri:hover{background:#b89558;}
+
+/* Mobile */
+.mob-menu{display:none;position:fixed;top:10px;left:10px;z-index:200;background:var(--s1);border:1px solid var(--border);border-radius:2px;padding:7px 10px;cursor:pointer;color:var(--text);font-size:14px;}
+@media(max-width:680px){
+  .mob-menu{display:block;}
+  .sb{position:fixed;top:0;left:0;bottom:0;z-index:100;transform:translateX(-100%);transition:transform .25s;}
+  .sb.open{transform:translateX(0);}
+  .main{width:100%;}
+  .content{padding:16px 14px 80px;}
+  .topbar{padding:10px 14px;}
+}
+</style>
+</head>
+<body>
+<button class="mob-menu" onclick="document.getElementById('sb').classList.toggle('open')">☰</button>
+<div class="wrap">
+  <nav class="sb" id="sb">
+    <div class="sb-head">
+      <div class="sb-title">무역서신 한글 해석<br>따라쓰기 연습</div>
+      <div class="sb-sub">贸易书信 韩文翻译 跟写练习</div>
+    </div>
+    <div class="sb-list" id="sbList"></div>
+  </nav>
+  <div class="main">
+    <div class="topbar">
+      <div>
+        <span class="lesson-name" id="topName"></span>
+        <span class="lesson-zh" id="topZh"></span>
+      </div>
+      <div class="topbar-right">
+        <span class="prog-text" id="progText"></span>
+        <div class="prog-bar"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+      </div>
+    </div>
+    <div class="content" id="content"></div>
+  </div>
+</div>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────────────
+const LESSONS=[
+{id:'L1',title:'1과 — 기본 원리',zh:'贸易书信写作的基本原理',sents:[
+{zh:'贸易书信是贸易业务的基本组成部分之一，它在贸易交易中起着极为重要的作用。',ko:'무역서신은 무역 업무의 기본 구성 중 하나이며, 무역에서 매우 중요한 역할을 한다.'},
+{zh:'我们要发展对外贸易，就需要以书信的形式与世界各地的客户、厂商、推销员、代理、供应商、银行家、船主、保险公司等联络。',ko:'대외 무역을 발전시키고자 한다면, 서신으로 세계 각지의 바이어, 제조업체, 영업사원, 대리인, 공급업체, 은행가, 선주, 보험회사 등과 연락이 필요하다.'},
+{zh:'而从公司发出的每一封贸易书信都代表着公司的贸易要求、业务水平、精神面貌、管理现状。',ko:'회사에서 발송하는 모든 무역 서신은 회사의 무역 요구사항, 업무수준, 기업정신, 관리현황을 대변하고 있다.'},
+{zh:'他们是公司的使者，更是无言的推销员。因此我们应该充分地重视每一封贸易书信的写作。',ko:'무역서신은 회사의 사절이다, 더 나아가서는 무언의 영업 사원이다. 따라서 모든 무역 서신 작성을 최대한 신경 써야한다.'},
+{zh:'贸易书信是一种书面信息。写信人通过信件的内容来影响收信人，并使之采取某一行动或态度，以达到预期的目的。',ko:'무역서신은 일종의 서면 정보로 발신인은 서신의 내용으로 수신인에게 영향을 주고, 수신인으로 하여금 어떤 행동 또는 태도를 취하도록 하여 기대한 목표에 다다른다.'},
+{zh:'简而言之：即写信人力求让收信人同意信中的信息。',ko:'간단히 말하면: 즉 발신인은 수신인으로 하여금 서신의 정보에 동의하도록 힘써 노력한다.'},
+{zh:'一封得体的、格式整洁、吸引人的贸易书信，有助于树立公司的良好形象，并能有效地传递信息，促进贸易活动的成功。',ko:'격식에 갖추고, 형식이 깔끔하며, 사람의 주목을 끄는 무역 서신은 회사의 좋은 이미지를 형성하는데 도움이 되고, 효과적으로 정보를 전달하여 무역 활동의 성공을 촉진할 수 있다.'},
+{zh:'标题是概括本信函的主要内容，目的是为了使收信人一看就能知道是关于什么事情。',ko:'제목은 본 서신의 주요 내용을 간략히 설명한다. 목적은 수신인으로 하여금 보자마자 무슨 일에 관한 것인지 알 수 있게 하기 위함이다.'},
+{zh:'正文是信函的主体，应以具体而简洁的语言，写明该信函所要的主要内容。',ko:'본문은 서신의 주요 부분으로, 구체적이고 간결한 언어로 해당 서신이 서술하고자 하는 주요 내용을 쓴다.'},
+{zh:'署名的方法有两种，一是盖公司的印章，一是笔签发信人的单位名称或由负责人签字。',ko:'서명 방법에는 두 가지가 있다. 하나는 회사의 인장을 찍는 것이고, 다른 하나는 발신인의 단위 명칭을 필서하거나 책임자가 서명하는 것이다.'},
+]},
+{id:'L2a',title:'2과 — 관계구축 이론',zh:'建立联系书信理论',sents:[
+{zh:'为了推销和购买商品，各贸易公司之间首先要建立联系，通过索寄样品、目录等方法来进一步开展贸易活动。',ko:'상품을 판매하고 구매하기 위해서는 여러 무역 회사들과 관계를 구축해야 하며, 샘플이나 카탈로그 등을 보내 달라고 하는 방법으로 무역 활동을 더욱 발전시켜 나가야 한다.'},
+{zh:'因此，以此种目的而写的书信是交易活动中最普通最常用的一种书信。',ko:'따라서 이러한 목적 때문에 작성되는 서신은 무역 거래에서 가장 보편적이고 상용되는 서신이다.'},
+{zh:'建立联系的书信可以由卖方写，以进行推销，也可以由买方写，以广泛了解商情。',ko:'관계 구축 서신은 매도인이 작성하여 판로를 넓힐 수도 있고 매수인이 작성하여 널리 시장 상황을 이해할 수도 있다.'},
+]},
+{id:'L2b',title:'2과 — 관계구축 예(1)',zh:'希望建立业务合作关系函',sents:[
+{zh:'我们从商会那里看到贵公司的名称及地址，得知你们有兴趣建立进出口商品的业务联系。',ko:'저희는 상공회의소에서 귀사의 명칭과 주소를 보았고 귀사가 상품 수출입의 업무관계 구축에 관심이 있다는 걸 알게 되었습니다.'},
+{zh:'如贵公司在本地尚无固定客户，希望考虑以本公司为交易伙伴。',ko:'만약 귀사가 현지에서 아직 고정 거래처가 없다면 당사를 교역 파트너로 삼는 걸 고려해주실 것을 희망합니다.'},
+{zh:'本公司原经营工业机械在本国的批发零售业务，由于最近在经营方面的变化，本公司在销售方面的政策也发生了变化。',ko:'당사는 원래 공업 기계 도소매 업무를 취급하였는데 최근에 경영상의 변화 때문에 영업 방면의 전략에도 변화가 발생했습니다.'},
+{zh:'我公司有多年的外贸经验，希望在世界各地建立适宜而持久的贸易关系。',ko:'당사는 다년간의 대외무역 경험이 있기 때문에 세계 각지에서 적절하고 지속적인 무역 관계 맺기를 희망합니다.'},
+{zh:'由于与生产厂家的长期直接联系，我们在许多行业中尤其是工业机械，是最有竞争力的。',ko:'제조업체와의 장기적이고 직접적인 관계 때문에 모든 업종 가운데서 특히 산업기계 분야에서는 최고의 경쟁력을 갖추고 있습니다.'},
+{zh:'我们也愿意从贵国进口一两种优良产品，以有竞争力的价格在美国销售，以期能够持续、长期占领市场。',ko:'당사는 우수한 상품 한 두 종류를 수입하여 경쟁력있는 가격으로 미국에서 판매하여 지속적이고 장기적으로 시장을 점유하고자 합니다.'},
+{zh:'我们希望聆听贵公司的意见、要求及建议，以及如何才能使双方协力合作，互惠互利。',ko:'당사는 귀사의 의견, 요구 및 제안을 경청하고 양측이 상호 협력하고 상호 이익을 얻기를 희망합니다.'},
+{zh:'此外，本公司愿意以收取佣金为条件充当贵公司在美国的采购代理。',ko:'이밖에 당사는 수수료를 받는 조건으로 귀사의 미국 구매대리를 담당하기를 원합니다.'},
+]},
+{id:'L2c',title:'2과 — 관계구축 예(2)·(3)',zh:'希望建立贸易关系函',sents:[
+{zh:'承蒙韩国驻北京大使馆商务参赞处告知贵公司的名称与地址，并得知贵公司有意购买部分服装。',ko:'한국주베이징대사관 상무참사처에서 귀사의 명칭과 주소를 알려주셨고 귀사가 의류를 구매하고자 하는 의사가 있다는 것을 알았습니다.'},
+{zh:'我们愿借此机会与贵公司联系，以期建立进出口商品的业务关系。特函奉告。',ko:'당사는 이 기회에 귀사와 연락을 취하여 상품 수출입의 업무관계를 구축하고자 서신으로 알려드립니다.'},
+{zh:'我们是国营公司，主要经营服装的进出口业务。',ko:'당사는 국영기업으로 주로 의류 수출입 업무를 진행하고 있습니다.'},
+{zh:'我方有着多年的外贸经验，并与世界各国家的许多公司建立了持久的贸易关系。',ko:'당사는 다년간의 무역 경험이 있고 세계 각국의 많은 회사와 지속적인 무역 관계를 맺었습니다.'},
+{zh:'由于我方与生产厂家保持着长期直接的关系，加之服装的质量上乘，价格合理，因而我们的产品十分畅销，商誉驰名。',ko:'당사는 제조업체와 장기적이고 직접적인 관계를 유지하고 있으며 게다가 의류의 품질이 최상급이고 가격이 합리적이기 때문에 당사의 상품은 잘 팔리며 브랜드 평판은 널리 알려져 있습니다.'},
+{zh:'为了使贵方能了解我们经营的产品，现随函附上我公司目前可供出口的服装种类清单。',ko:'당사가 취급하는 상품을 이해할 수 있도록 현재 수출 가능한 의류 품목 목록을 서신과 함께 첨부합니다.'},
+{zh:'接到贵公司3月6日函，得悉贵公司经营出口部分服装的业务，并愿与我公司建立直接的业务关系，这正与我公司的愿望相一致。',ko:'귀사로부터 3월6일자 서신을 받고 귀사가 의류 수출 업무를 취급한다는 것과 당사와 직접적인 업무 관계를 구축하는 것을 바란다는 것을 알았습니다. 이는 당사의 바램과도 일치합니다.'},
+{zh:'目前，我公司有意进口部分儿童系列的服装，请贵公司惠寄儿童服装样品的图片及一切必要的资料，我方将尽全力合作。',ko:'현재 당사는 아동복을 수입하고자 합니다. 귀사께서는 아동복 샘플의 사진 및 필요한 모든 자료를 보내주시길 바랍니다. 당사는 최선을 다해서 협력할 것입니다.'},
+{zh:'同时也希望在近期内能有互访和当面洽谈的机会，以共商合作事宜。',ko:'동시에 가까운 시일내에 상호 방문과 대면 협상의 기회를 만들어 협력 사항을 함께 상의할 수 있기를 희망합니다.'},
+{zh:'兹奉寄两种品质不同之样品并附有说明书，详载本产品的特点，请加以研究。',ko:'품질이 다른 두 종류의 샘플을 보내드리고 설명서를 첨부하여 본 상품의 특징을 상세히 기재하였으니 참고해주십시오.'},
+{zh:'如有需要，希来函联系，以俾报价。',ko:'필요하시다면 오퍼할 수 있도록 서신을 보내 연락주시기 바랍니다.'},
+]},
+{id:'L3a',title:'3과 — 가격문의 이론',zh:'询盘理论',sents:[
+{zh:'询盘主要是想了解有关商品的价格，向卖方索取商品目录、价目表、样品、交易条件等，所以可以采用一般的书信形式，内容以简单清晰为要。',ko:'가격문의는 주로 관련 상품의 가격을 이해하고자 매도인에게 상품 카탈로그, 가격표, 샘플, 거래조건 등을 요구하는 것이므로 내용은 간단 명료해야 한다.'},
+{zh:'一般的询价函，买主可简单地向卖主说明自己所想要的即可。',ko:'보통의 가격 조회 서신은 구매자는 간단하게 판매자에게 자기가 원하는 것을 설명할 수만 있으면 된다.'},
+{zh:'具体的询价函，买主应要求卖主精确地报上价格和交易条件。',ko:'구체적인 가격문의 서신은 구매자가 판매자에게 정확하게 가격과 거래조건을 알려줄 것을 요구해야 한다.'},
+{zh:'如果是属于首次交往，则写信人必须介绍自己所经营的业务类型，对哪一类商品有兴趣。',ko:'만약 첫번째 거래라면 발신자는 반드시 자신이 취급하는 업종과 어떤 상품에 관심이 있는 지를 소개해야 한다.'},
+{zh:'询盘信可以由买方写，也可以由卖方写。',ko:'가격문의 서신은 매수인이 쓸 수도 있고 매도인이 쓸 수도 있다.'},
+]},
+{id:'L3b',title:'3과 — 가격문의 예(1~3)',zh:'询盘函 例(1)(2)(3)',sents:[
+{zh:'今天去函是因为想从贵国进口大量的大豆。',ko:'금일 귀국으로부터 대량의 대두를 수입하고자 서신을 드립니다.'},
+{zh:'这次准备从贵国进口的是东北产大豆，而且如有可能，全都要一号品。',ko:'이번에 귀국으로부터 수입하려고 하는 것은 둥베이산 대두이고 가능하시다면 전량 일등급 상품을 원합니다.'},
+{zh:'我们需要的数量是一共100公吨，卸货口岸为仁川港，交货期为5月，请按CIF办。',ko:'당사가 필요한 수량은 총 100톤입니다. 양하항은 인천항입니다. 납기일은 5월입니다. CIF조건으로 처리 부탁드립니다.'},
+{zh:'烦请按上述条件火速报价。',ko:'번거로우시겠지만 상술한 조건에 따라 신속히 오퍼해주시기를 부탁드리겠습니다.'},
+{zh:'另，由于研究订购时需要，请航寄贵国东北产大豆一号品的样品少量和有关其规格的资料为荷。',ko:'주문 검토시에 필요하기 때문에 둥베이산 일등급 대두의 샘플 소량과 그 규격과 관련된 자료를 항공편으로 보내주시면 감사하겠습니다.'},
+{zh:'我公司对贵厂生产的绿茶感兴趣，需订购君山毛尖茶。',ko:'당사는 귀공장이 생산하는 녹차에 관심이 있어서 준산마오젠차를 주문하려고 합니다.'},
+{zh:'如果贵方报价合理，且能给予最惠折扣，我公司将考虑大批量订货。',ko:'귀사의 오퍼가 합리적이고 최고 우대 할인을 주실 수 있다면 당사는 장차 대량 주문을 고려할 것입니다.'},
+{zh:'我方有意进口各类皮手套。',ko:'당사는 각종 가죽 장갑을 구매할 의향이 있습니다.'},
+{zh:'据悉，贵方是上述货品的制造商。',ko:'아는 바에 의하면 귀사는 상술한 상품의 제조업체라고 알고 있습니다.'},
+{zh:'因此，请告知有关成本加保险费、运费价格，折扣和交货期等详细情况。',ko:'이에 CIF 가격과 할인 및 납기일 등과 관련된 상세 상황을 알려주십시오.'},
+{zh:'劳神之处，预先致谢，对于贵方发盘定予认真考虑。',ko:'수고하시는 점에 대해서는 미리 감사드립니다. 귀사의 오퍼에 대해서 반드시 신중하게 고려하겠습니다.'},
+]},
+{id:'L3c',title:'3과 — 가격문의 예(4~5)',zh:'询盘函 例(4)(5)',sents:[
+{zh:'兹有客户洽购贵国东北产黄豆。',ko:'현재 귀국의 둥베이산 황두를 구매 상담하는 고객이 있습니다.'},
+{zh:'特请贵公司依照下列各规格惠寄样品，并报CFR马赛六月中旬交货价格。',ko:'귀사는 각 규격에 따라 샘플을 보내주시고 CFR 마르세유 6월 중순 인도 가격으로 오퍼해주시기 바랍니다.'},
+{zh:'以上货物最早交货期以及包装等，并请一并详告，以便我方客户研究。',ko:'당사 고객이 검토할 수 있도록 이상 화물의 최단 납기일 및 포장 등도 아울러 상세히 알려주시기를 부탁드립니다.'},
+{zh:'特此函达，至希协助办理为荷。',ko:'이에 서신으로 알려드리오니 협조해서 처리해주시면 대단히 감사하겠습니다.'},
+{zh:'我公司是大阪最大的土特产进口商之一，经营中国特产品已有多年之历史。',ko:'당사는 오사카 최대 특산품 수입상 중에 하나입니다. 중국 특산품을 취급한 지는 오랜 역사를 가지고 있습니다.'},
+{zh:'我们期望与贵公司建立贸易关系，以发展两国间的贸易。',ko:'당사는 귀사와 무역 관계를 구축하여 양국간의 무역을 발전시킬 수 있기를 희망합니다.'},
+{zh:'兹随函附上第210号询价单，望贵方尽快报大阪到岸价，包括我方之佣金百分之五。',ko:'견적의뢰서 210호를 서신과 함께 첨부합니다. 귀사께서 최대한 빨리 당사의 수수료 5퍼센트가 포함된 CIF오사카 가격으로 오퍼해주시기를 바랍니다.'},
+{zh:'报价时并请注明最早交货期及可供数量。',ko:'오퍼하실 때 최단 납기일 및 공급가능한 수량을 아울러 기재할 것을 부탁드립니다.'},
+{zh:'此外，请贵公司发送一份电子版商品目录(PDF格式)，以便我方了解贵方产品之种类及规格等。',ko:'이외에, 당사가 귀사 상품의 종류 및 규격을 이해할 수 있도록 전자판 상품 카탈로그(PDF형식)를 보내주실 것을 부탁드립니다.'},
+{zh:'如蒙早日复信，不胜感激。',ko:'조속히 답변을 받을 수 있다면 대단히 감사하겠습니다.'},
+]},
+{id:'L3d',title:'3과 — 견적의뢰 회신',zh:'回复询价函',sents:[
+{zh:'通常询价函可以同时寄给几家供应商，所以回复询价函必须明确地说明自己货物的质量和价格均优于其他供应商等。',ko:'견적의뢰서신은 동시에 여러 공급 업체에 보낼 수 있기 때문에 견적 의뢰서에 회신하는 서신은 당사 상품 품질과 가격이 기타 공급업체보다 모두 우수하다는 것을 명확하게 설명해야 합니다.'},
+{zh:'我们很高兴随函附寄贵方所要的产品说明书和价目单。',ko:'당사는 매우 기쁘게 귀사가 요구하신 상품 설명서 및 가격표를 보내드립니다.'},
+{zh:'在准备这份最新的说明书时，我们不惜费钱费事力求使这份说明书外形美观，信息性强。',ko:'이 최신의 설명서를 준비할 때 당사는 비용과 수고를 아끼지 않고 설명서의 외관이 아름답고 많은 정보를 제공할 수 있도록 노력했습니다.'},
+{zh:'从封面内容里，您将找到有关我们商业折扣的详细说明。',ko:'표지 내용에서 귀사는 당사의 무역할인과 관련된 상세한 설명을 보실 수 있습니다.'},
+{zh:'我们建议您下次来香港时允许我们带您参观一下我们的工厂，在那里您可以亲眼见到高质材料和精湛手工艺是怎样融合进我们的产品制作之中。',ko:'당사는 귀사측에서 다음 번 홍콩에 오실 때 저희와 함께 당사 공장을 참관할 것을 제안 드립니다. 그곳에서 직접 고품질의 재료와 정교하고 뛰어난 수공예가 어떻게 융합되어 당사의 상품이 제작되는 지를 보실 수 있습니다.'},
+{zh:'谨遵要求另函奉上最新之出口产品目录和报价单。',ko:'요청하신 것에 따라서 최신의 상품 카탈로그 및 견적서를 별도의 서신으로 보내 드립니다.'},
+{zh:'款项烦请以信用证支付。',ko:'대금은 번거로우시지만 신용장으로 부탁드리겠습니다.'},
+{zh:'如欲订购，请电话或传真为盼。',ko:'만약 주문을 원하신다면 전화 또는 팩스로 부탁드립니다.'},
+{zh:'接受订单后三周内交货。',ko:'주문서 수락 후에 3주 내에 상품을 보내 드립니다.'},
+]},
+{id:'L4a',title:'4과 — 오퍼서신 이론',zh:'报盘函理论',sents:[
+{zh:'报盘是指卖方向买方提供有关产品的价格、数量、规格、交货方式及期限、付款方法等，同样可以使用一般的书信形式写作。',ko:'오퍼라는 것은 매도인이 매수인에게 상품과 관련된 가격, 수량, 규격, 인도 방식 및 기한, 지급 방법 등을 제공하는 것을 의미합니다.'},
+{zh:'不同的交易条件，会影响买方的成本计算，所以这一点相当重要。',ko:'서로 다른 거래 조건은 매수인의 원가 계산에 영향을 줄 수 있기 때문에 이 점은 매우 중요하다.'},
+{zh:'此外，由于买卖双方商洽需时，货物的运送也需要一定时日，在这段时间里，报价和生产情况可能有变化，所以在报盘时，应该说明所报的是不是实盘。',ko:'이밖에 매매 양측의 협의에는 시간이 필요하고 화물의 운송에도 일정한 시일이 필요하므로 오퍼를 할때에는 확정청약 여부를 설명해야 한다.'},
+{zh:'实盘要写明报盘的有效日期。',ko:'확정 청약 시 오퍼의 유효기간을 명시해야 한다.'},
+]},
+{id:'L4b',title:'4과 — 오퍼 예(1) 대두',zh:'报盘函 例(1)',sents:[
+{zh:'贵公司愿进口我国东北产大豆，甚表欢迎。',ko:'귀사가 당사 둥베이산 대두를 수입하고자 하신다니 매우 환영합니다.'},
+{zh:'但因最近世界各地对我国东北产大豆的需要量愈来愈多，要全部满足贵公司要求有困难。',ko:'하지만 최근 세계 각지에서 본국 둥베이산 대두에 대한 수요량이 점점 많아지고 있기 때문에 귀사의 요구를 모두 수용한다면 어려움이 있습니다.'},
+{zh:'尽管如此，但由于贵公司是我们的老客户，所以准备尽量给予照顾。',ko:'비록 이럼에도 불구하고 귀사는 당사의 오랜 고객이기 때문에 최대한 배려하려고 합니다.'},
+{zh:'另外，考虑到受国内运输和备货方面的条件限制，我们建议分两批交货，交货期为11月和12月。',ko:'그 밖에 국내 운송과 화물 준비 방면에서 여건의 제약을 고려하여 당사는 두 번으로 나누어 분할선적 할 것과 납기일은 11월과 12월로 할 것을 제안합니다.'},
+{zh:'上述价格都是以毛作净，包装都是使用旧麻袋。',ko:'상술한 가격은 모두 총중량 기준이고 포장에는 모두 구마대를 사용합니다.'},
+{zh:'请研究后尽快复信。',ko:'검토후에 신속히 답신 주십시오.'},
+]},
+{id:'L4c',title:'4과 — 오퍼 예(2) 생강기름',zh:'报盘函 例(2)',sents:[
+{zh:'贵方十二月一日询价收悉，谢谢。兹报价如下：',ko:'귀사의 12월 1일자 견적 의뢰서신 잘 받았습니다. 감사합니다. 이에 다음과 같이 오퍼합니다.'},
+{zh:'品质：如上月所寄样品',ko:'품질: 지난 달 보낸 샘플과 같습니다.'},
+{zh:'付款方式：不可撤销的信用证，凭即期汇票及装船单据在装运口岸中国银行付款',ko:'결제방식: 취소불능 신용장이며 일람불환어음 및 선적 서류에 근거하여 선적항에 있는 중국은행에서 지급한다.'},
+{zh:'品质及数量检验：货物装船前须经中国商品检验局检验，该局所发给之品质和重量检验证明书为最后依据，双方均应受其约束。',ko:'품질 및 수량 검사: 화물 선적 전에 반드시 중국 상품 검사국을 통하여 검사하여야 한다. 해당 기관에서 발급한 품질과 중량 검사 증명서는 최종 판단 기준이 되며 양측은 모두 이 규정을 따라야 한다.'},
+{zh:'请注意上述报价之有效期至本月二十二日为止，最近国际市场对此项商品的需求急剧增长，而目前我们的存货正日益减少。',ko:'상술한 오퍼의 유효기간은 이달 22일까지이며 최근 국제시장에서 해당 상품에 대한 수요가 급속하게 증가하고 있으며 현재 당사의 재고는 날로 감소하고 있다는 점을 유념해주십시오.'},
+{zh:'此外，短期内供应情况似乎不能改善，因为我国内需求量也在增长。',ko:'그 밖에 단기간 내에 공급 상황은 개선될 수 없을 것 같습니다. 왜냐하면 본국 내에 수요량 역시 증가하고 있기 때문입니다.'},
+{zh:'因此建议贵方勿错过此次报盘，立即进行订货。',ko:'따라서 귀사는 이번 오퍼를 놓치지 마시고 즉시 주문하실 것을 제안드립니다.'},
+]},
+{id:'L4d',title:'4과 — 반대청약 (还盘)',zh:'还价函',sents:[
+{zh:'9月2日的贵函及随函寄来的有关东北产一号和二号大豆规格的资料均已收悉。',ko:'9월2일의 귀사 서신 및 함께 보내온 둥베이산 1등급 대두와 2등급 대두 규격 관련 자료를 모두 받았습니다.'},
+{zh:'尽管因世界各地的需要增加，贵国东北产大豆处于缺货状态，但贵公司仍准备给我们供应我公司所需要的总数量100吨，对此表示衷心感谢。',ko:'비록 세계 각지의 수요 증가로 인해 귀국 둥베이산 대두는 품귀 상태이지만 귀사는 여전히 당사가 필요한 총수량 100톤을 공급하려 준비 중이어서 이에 진심으로 감사드립니다.'},
+{zh:'关于在总数量中要包括三分之一的二号大豆以及分两批交货的要求，考虑到贵方的情况，我们只好接受，但关于交货期，由于用户的要求，希望改为10月和11月。',ko:'총수량 중에 3분의 1의 2등급 대두를 포함하는 것 및 두 번에 나누어 인도하는 요구에 대해서는 귀사의 상황을 고려하여 수락하겠습니다. 다만 납기일은 고객의 요구로 10월과 11월로 변경해주시기를 희망합니다.'},
+{zh:'至于报价，一号品的价格基本上和国际价格一样，所以准备接受，但二号品的价格，我们根据贵公司提供的有关规格的资料和样品进行研究的结果，认为从它的质量来看太贵了，因此请把每公吨人民币6000元降到5500元为盼。',ko:'오퍼에 관해서는 1등급 상품의 가격은 기본적으로 국제 가격과 같아서 수락할 준비가 되어 있습니다. 다만 2등급 상품의 가격은 품질에 비해 너무 비싸다고 생각됩니다. 따라서 톤당 인민폐 6000위안을 5500위안으로 인하해주시기를 바랍니다.'},
+{zh:'另，包装如使用旧麻袋，从过去的经验来看，装卸时容易破损，所以即使需另交费，也请改用新麻袋。',ko:'또한 포장에 구마대를 사용한다면 과거 경험으로 볼 때 적재 및 하역 시 파손되기 쉬우므로 비용이 추가되더라도 새 마대로 변경해주시기를 바랍니다.'},
+{zh:'上述我公司关于改变交货期和降低二号品价格以及改用新麻袋的要求，请火速研究后给予答复为荷。',ko:'상술한 당사의 납기일 변경, 2등급 상품 가격 인하 및 새 마대 사용으로 변경에 대한 요구에 대해 신속히 검토 후 답변해주시기를 바랍니다.'},
+]},
+];
+
+// ── STATE ──────────────────────────────────────
+let curL=0, curPage=0;
+const PAGE=6;
+// mode: 'copy' = 한글 보고 따라쓰기, 'blind' = 중국어만 보고 한글 쓰기
+let mode='copy';
+const typed={};
+const done={};
+
+function getTyped(li,si){if(!typed[li])typed[li]={};return typed[li][si]||'';}
+function setTyped(li,si,v){if(!typed[li])typed[li]={};typed[li][si]=v;}
+function isDone(li,si){return !!(done[li]&&done[li][si]);}
+function setDone(li,si){if(!done[li])done[li]={};done[li][si]=true;}
+
+// ── SIDEBAR ────────────────────────────────────
+function buildSb(){
+  const list=document.getElementById('sbList');
+  list.innerHTML=LESSONS.map((l,li)=>{
+    const tot=l.sents.length;
+    const d=l.sents.filter((_,si)=>isDone(li,si)).length;
+    const dotC=d===tot?'done':d>0?'part':'';
+    return`<div class="sb-item ${li===curL?'on':''}" onclick="goLesson(${li})">
+      <span class="sb-num">${String(li+1).padStart(2,'0')}</span>
+      <span style="flex:1;line-height:1.3">${l.title}</span>
+      <span class="sb-dot ${dotC}"></span>
+    </div>`;
+  }).join('');
+}
+
+// ── WORD-LEVEL DIFF ────────────────────────────
+// 한글은 어절(띄어쓰기) 단위로 비교하되,
+// 실시간 피드백은 글자 단위로 보여줌
+function buildCharRow(target, input, finished){
+  const chars=[];
+  for(let i=0;i<target.length;i++){
+    const tc=target[i];
+    if(i<input.length){
+      const ic=input[i];
+      const cls=ic===tc?'correct':'wrong';
+      chars.push(`<span class="ch ${cls}">${escH(cls==='wrong'?ic:tc)}</span>`);
+    } else if(i===input.length && !finished){
+      chars.push(`<span class="ch pending cursor">${escH(tc)}</span>`);
+    } else {
+      chars.push(`<span class="ch pending">${escH(tc)}</span>`);
+    }
+  }
+  for(let i=target.length;i<input.length;i++){
+    chars.push(`<span class="ch wrong">${escH(input[i])}</span>`);
+  }
+  return chars.join('');
+}
+
+function countCorrect(target,input){
+  let c=0;
+  for(let i=0;i<Math.min(target.length,input.length);i++){
+    if(target[i]===input[i])c++;
+  }
+  return c;
+}
+
+function calcAccuracy(target,input){
+  if(!input.length&&!isDone)return 0;
+  const c=countCorrect(target,input);
+  return Math.round(c/target.length*100);
+}
+
+// ── MAIN RENDER ────────────────────────────────
+function render(){
+  const l=LESSONS[curL];
+  const tot=l.sents.length;
+  const tp=Math.ceil(tot/PAGE);
+  const st=curPage*PAGE, en=Math.min(st+PAGE,tot);
+  const doneCount=l.sents.filter((_,si)=>isDone(curL,si)).length;
+  const pct=tot?Math.round(doneCount/tot*100):0;
+
+  document.getElementById('topName').textContent=l.title;
+  document.getElementById('topZh').textContent='— '+l.zh;
+  document.getElementById('progText').textContent=`${doneCount}/${tot}`;
+  document.getElementById('progFill').style.width=pct+'%';
+
+  const cards=l.sents.slice(st,en).map((s,pi)=>{
+    const si=st+pi;
+    // target = 한글 해석, prompt = 중국어 원문
+    const target=s.ko;
+    const prompt=s.zh;
+    const val=getTyped(curL,si);
+    const fin=isDone(curL,si);
+    const acc=calcAccuracy(target,val);
+    const cardC=fin?(acc>=95?'done-c':'done-p'):'';
+    const charHtml=buildCharRow(target,val,fin);
+
+    let statsHtml='';
+    if(val.length>0||fin){
+      const correct=countCorrect(target,val);
+      statsHtml=`<div class="stats-row">
+        <span class="stat c">정확 <span>${correct}자</span></span>
+        <span class="stat w">오류 <span>${Math.max(0,val.length-correct-(Math.max(0,val.length-target.length)))}자</span></span>
+        <span class="stat">진행 <span>${Math.min(val.length,target.length)}/${target.length}자</span></span>
+        ${fin?`<span class="stat" style="margin-left:auto;color:var(--accent)">${acc}% 완료</span>`:''}
+      </div>`;
+    }
+
+    return`<div class="s-card ${cardC}" id="sc${si}">
+      <div class="s-head">
+        <div class="s-num">Q${si+1} · ${target.length}자</div>
+        <!-- 항상 중국어 원문을 상단에 표시 -->
+        <div class="zh-original">${escH(prompt)}</div>
+        ${mode==='copy'
+          ? `<div class="ko-hint" style="margin-top:8px;font-size:13px;color:var(--muted);font-style:normal">↓ 아래 한글 해석을 따라 입력하세요</div>`
+          : `<div class="ko-hint" style="margin-top:8px;font-size:13px;color:var(--accent);font-style:normal">🧠 위 중국어를 보고 한글 해석을 직접 써보세요</div>`
+        }
+      </div>
+      ${mode==='copy'
+        ? `<div style="padding:10px 18px 4px;font-family:'Noto Serif KR',serif;font-size:15px;line-height:1.85;color:var(--text);border-bottom:1px solid var(--border)">${escH(target)}</div>`
+        : ''
+      }
+      <div class="char-row" id="cr${si}" style="font-family:'Noto Serif KR',serif;font-size:15px;line-height:1.9;letter-spacing:0">${charHtml}</div>
+      <div class="input-area">
+        <input class="zh-input ${fin?'complete':''}" id="inp${si}"
+          type="text" value="${escH(val)}"
+          placeholder="${mode==='copy'?'위 한글 해석을 따라 입력하세요...':'중국어를 보고 한글 해석을 입력하세요...'}"
+          oninput="onType(${si},this.value)"
+          onkeydown="if(event.key==='Enter')focusNext(${si})"
+          ${fin?'readonly':''}
+          style="font-family:'Noto Serif KR',serif;font-size:14px;"
+        />
+        ${fin
+          ? `<button class="btn-clear" onclick="resetOne(${si})">초기화</button>`
+          : `<button class="btn-clear" onclick="revealOne(${si})">정답 보기</button>`
+        }
+      </div>
+      ${statsHtml}
+    </div>`;
+  }).join('');
+
+  document.getElementById('content').innerHTML=`
+    <div class="mode-btns">
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);align-self:center;margin-right:4px">모드:</span>
+      <button class="mode-btn ${mode==='copy'?'on':''}" onclick="setMode('copy')">📖 보고 따라쓰기</button>
+      <button class="mode-btn ${mode==='blind'?'on':''}" onclick="setMode('blind')">🧠 보지 않고 쓰기</button>
+    </div>
+    <div class="batch-row">
+      <button class="bbtn pri" onclick="resetPage()">↺ 이 페이지 초기화</button>
+      <button class="bbtn" onclick="revealPage()">정답 전체 보기</button>
+      <button class="bbtn" onclick="focusFirst()">처음부터 입력</button>
+    </div>
+    <div class="nav-row">
+      <button class="nav-btn" onclick="prevP()" ${curPage===0?'disabled':''}>← 이전</button>
+      <span class="nav-info">${curPage+1} / ${tp} 페이지 · Q${st+1}~Q${en}</span>
+      <span class="nav-spacer"></span>
+      <button class="nav-btn" onclick="nextP()" ${curPage>=tp-1?'disabled':''}>다음 →</button>
+    </div>
+    ${cards}
+    <div class="nav-row" style="margin-top:16px">
+      <button class="nav-btn" onclick="prevP()" ${curPage===0?'disabled':''}>← 이전</button>
+      <span class="nav-info">${curPage+1} / ${tp} 페이지</span>
+      <span class="nav-spacer"></span>
+      <button class="nav-btn" onclick="nextP()" ${curPage>=tp-1?'disabled':''}>다음 →</button>
+    </div>`;
+  buildSb();
+}
+
+// ── INTERACTIONS ───────────────────────────────
+function onType(si,val){
+  setTyped(curL,si,val);
+  const s=LESSONS[curL].sents[si];
+  const target=s.ko;
+  const cr=document.getElementById(`cr${si}`);
+  if(cr)cr.innerHTML=buildCharRow(target,val,false);
+  if(val===target){
+    setDone(curL,si);
+    const inp=document.getElementById(`inp${si}`);
+    if(inp)inp.classList.add('complete');
+    setTimeout(()=>render(),200);
+  }
+}
+
+function revealOne(si){
+  const s=LESSONS[curL].sents[si];
+  setTyped(curL,si,s.ko);
+  setDone(curL,si);
+  render();
+}
+
+function resetOne(si){
+  setTyped(curL,si,'');
+  if(done[curL])delete done[curL][si];
+  render();
+  setTimeout(()=>{const inp=document.getElementById(`inp${si}`);if(inp)inp.focus();},50);
+}
+
+function revealPage(){
+  const l=LESSONS[curL];
+  const st=curPage*PAGE,en=Math.min(st+PAGE,l.sents.length);
+  for(let si=st;si<en;si++)revealOne(si);
+}
+
+function resetPage(){
+  const l=LESSONS[curL];
+  const st=curPage*PAGE,en=Math.min(st+PAGE,l.sents.length);
+  for(let si=st;si<en;si++){setTyped(curL,si,'');if(done[curL])delete done[curL][si];}
+  render();
+  setTimeout(focusFirst,50);
+}
+
+function focusFirst(){
+  const l=LESSONS[curL];
+  const st=curPage*PAGE,en=Math.min(st+PAGE,l.sents.length);
+  for(let si=st;si<en;si++){
+    if(!isDone(curL,si)){
+      const inp=document.getElementById(`inp${si}`);
+      if(inp){inp.focus();inp.scrollIntoView({behavior:'smooth',block:'center'});}
+      return;
+    }
+  }
+}
+
+function focusNext(si){
+  const l=LESSONS[curL];
+  for(let i=si+1;i<Math.min((curPage+1)*PAGE,l.sents.length);i++){
+    if(!isDone(curL,i)){
+      const inp=document.getElementById(`inp${i}`);
+      if(inp){inp.focus();inp.scrollIntoView({behavior:'smooth',block:'center'});}
+      return;
+    }
+  }
+  const doneAll=l.sents.slice(curPage*PAGE,Math.min((curPage+1)*PAGE,l.sents.length)).every((_,pi)=>isDone(curL,curPage*PAGE+pi));
+  if(doneAll)nextP();
+}
+
+function setMode(m){mode=m;render();setTimeout(focusFirst,50);}
+function goLesson(li){curL=li;curPage=0;render();document.getElementById('sb').classList.remove('open');setTimeout(focusFirst,50);}
+function prevP(){if(curPage>0){curPage--;render();scrollTo(0,0);}}
+function nextP(){const tp=Math.ceil(LESSONS[curL].sents.length/PAGE);if(curPage<tp-1){curPage++;render();scrollTo(0,0);setTimeout(focusFirst,100);}}
+
+function escH(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+// ── INIT ───────────────────────────────────────
+buildSb();
+render();
+setTimeout(focusFirst,100);
+</script>
+</body>
+</html>
