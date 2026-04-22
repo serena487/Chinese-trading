@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>무역용어 개념 정리</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+SC:wght@400;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0e14;--s1:#11131a;--s2:#171921;--s3:#1d2029;--bd:#262b38;--text:#e2ddd5;--muted:#686e82;--acc:#d4a84b;--blue:#5b8fcc;--green:#52a87a;--red:#c95c5c;--purple:#9b74cc;--teal:#4bb8b0;}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Noto Serif KR',serif;font-size:14px;line-height:1.75;}
+.layout{display:flex;min-height:100vh;}
+.sb{width:230px;flex-shrink:0;background:var(--s1);border-right:1px solid var(--bd);position:fixed;top:0;left:0;bottom:0;overflow-y:auto;z-index:50;}
+.sb::-webkit-scrollbar{width:3px;}.sb::-webkit-scrollbar-thumb{background:var(--bd);}
+.sb-logo{padding:20px 16px 14px;border-bottom:1px solid var(--bd);}
+.sb-logo h1{font-size:14px;font-weight:700;color:var(--acc);line-height:1.4;}
+.sb-logo .sub{font-family:'Noto Sans SC',sans-serif;font-size:10px;color:var(--muted);margin-top:3px;}
+.sb-sec{padding:10px 16px 3px;font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;}
+.sb-item{display:flex;align-items:center;gap:8px;padding:7px 16px;cursor:pointer;border-left:2px solid transparent;font-size:11px;color:var(--muted);transition:all .15s;}
+.sb-item:hover{background:var(--s2);color:var(--text);}
+.sb-item.on{border-left-color:var(--acc);background:var(--s2);color:var(--acc);}
+.sb-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+.main{margin-left:230px;flex:1;padding:32px 36px 80px;max-width:1000px;}
+.ph{margin-bottom:32px;}
+.ph h2{font-size:22px;font-weight:700;margin-bottom:6px;}
+.ph p{font-size:13px;color:var(--muted);}
+.sec{margin-bottom:44px;}
+.sec-title{display:flex;align-items:center;gap:12px;margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid var(--bd);}
+.sec-title .num{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--bg);background:var(--acc);padding:2px 8px;border-radius:2px;}
+.sec-title h3{font-size:16px;font-weight:700;}
+.sec-title .zh{font-family:'Noto Sans SC',sans-serif;font-size:11px;color:var(--muted);margin-left:auto;}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:10px;}
+.grid2{grid-template-columns:1fr 1fr;}
+.card{background:var(--s1);border:1px solid var(--bd);border-radius:3px;overflow:hidden;transition:border-color .2s;}
+.card:hover{border-color:var(--acc);}
+.ch{display:flex;align-items:flex-start;gap:10px;padding:11px 14px 9px;background:var(--s2);border-bottom:1px solid var(--bd);}
+.badge{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--bg);padding:2px 7px;border-radius:2px;flex-shrink:0;margin-top:2px;font-weight:600;}
+.ct{flex:1;}
+.ck{font-size:14px;font-weight:700;line-height:1.3;}
+.ce{font-size:10px;color:var(--muted);font-family:'IBM Plex Mono',monospace;margin-top:2px;}
+.cz{font-family:'Noto Sans SC',sans-serif;font-size:12px;color:var(--acc);margin-top:1px;}
+.cb{padding:12px 14px;font-size:13px;line-height:1.75;}
+.hl{color:var(--acc);font-weight:600;}
+.ex{margin-top:8px;padding:8px 10px;background:var(--s3);border-radius:2px;font-size:12px;color:var(--muted);border-left:2px solid var(--blue);}
+.zh{font-family:'Noto Sans SC',sans-serif;}
+.tag{display:inline-block;font-size:10px;padding:1px 7px;border-radius:10px;border:1px solid;margin-right:4px;margin-top:2px;font-family:'IBM Plex Mono',monospace;}
+.tb-offer{color:var(--blue);border-color:rgba(91,143,204,.4);background:rgba(91,143,204,.08);}
+.tb-doc{color:var(--green);border-color:rgba(82,168,122,.4);background:rgba(82,168,122,.08);}
+.tb-pay{color:var(--teal);border-color:rgba(75,184,176,.4);background:rgba(75,184,176,.08);}
+.tb-ins{color:var(--purple);border-color:rgba(155,116,204,.4);background:rgba(155,116,204,.08);}
+.tb-acc{color:var(--acc);border-color:rgba(212,168,75,.4);background:rgba(212,168,75,.08);}
+.ib{background:var(--s2);border:1px solid var(--bd);border-left:3px solid var(--acc);padding:12px 16px;margin:10px 0;border-radius:0 3px 3px 0;font-size:13px;line-height:1.75;}
+.ib.blue{border-left-color:var(--blue);}
+.ib.green{border-left-color:var(--green);}
+.ib strong{color:var(--acc);}
+.ib.blue strong{color:var(--blue);}
+.ib.green strong{color:var(--green);}
+.tbl{width:100%;border-collapse:collapse;font-size:12px;}
+.tbl th{background:var(--s3);color:var(--muted);padding:7px 10px;border:1px solid var(--bd);font-weight:600;text-align:left;font-size:11px;}
+.tbl td{padding:7px 10px;border:1px solid var(--bd);vertical-align:top;line-height:1.6;}
+.tbl tr:nth-child(even) td{background:rgba(255,255,255,.015);}
+.tbl td.lb{font-weight:700;color:var(--acc);white-space:nowrap;font-family:'IBM Plex Mono',monospace;font-size:11px;}
+.inco-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;}
+.ic{background:var(--s2);border:1px solid var(--bd);border-radius:3px;padding:12px 14px;transition:border-color .2s;}
+.ic:hover{border-color:var(--blue);}
+.ia{font-family:'IBM Plex Mono',monospace;font-size:18px;font-weight:700;color:var(--acc);line-height:1;margin-bottom:3px;}
+.in{font-size:11px;color:var(--text);margin-bottom:2px;}
+.iz{font-family:'Noto Sans SC',sans-serif;font-size:10px;color:var(--muted);margin-bottom:6px;}
+.itags{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px;}
+.itag{font-family:'IBM Plex Mono',monospace;font-size:9px;padding:1px 6px;border-radius:8px;border:1px solid;}
+.t-sea{color:var(--blue);border-color:rgba(91,143,204,.4);background:rgba(91,143,204,.06);}
+.t-all{color:var(--green);border-color:rgba(82,168,122,.4);background:rgba(82,168,122,.06);}
+.t-d{color:var(--red);border-color:rgba(201,92,92,.4);background:rgba(201,92,92,.06);}
+.t-i{color:var(--purple);border-color:rgba(155,116,204,.4);background:rgba(155,116,204,.06);}
+.t-m{color:var(--acc);border-color:rgba(212,168,75,.4);background:rgba(212,168,75,.06);}
+.ik{font-size:11px;color:var(--muted);line-height:1.5;}
+.ik strong{color:var(--text);}
+.flow{display:flex;align-items:center;flex-wrap:wrap;gap:0;margin:8px 0;}
+.fs{background:var(--s3);border:1px solid var(--bd);padding:6px 12px;font-size:12px;border-radius:2px;flex-shrink:0;}
+.fa{color:var(--acc);font-size:14px;padding:0 6px;flex-shrink:0;}
+.mob{display:none;position:fixed;top:10px;left:10px;z-index:100;background:var(--s1);border:1px solid var(--bd);border-radius:2px;padding:7px 10px;cursor:pointer;color:var(--text);font-size:14px;}
+.ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:40;}
+@media(max-width:720px){.mob{display:block;}.sb{transform:translateX(-100%);transition:transform .25s;}.sb.open{transform:translateX(0);}.ov.open{display:block;}.main{margin-left:0;padding:18px 14px 60px;}.grid2{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<button class="mob" onclick="toggleSb()">☰</button>
+<div class="ov" id="ov" onclick="toggleSb()"></div>
+<div class="layout">
+<nav class="sb" id="sb">
+  <div class="sb-logo"><h1>무역용어<br>개념 정리</h1><div class="sub">贸易术语 概念整理</div></div>
+  <div class="sb-sec">목차</div>
+  <div class="sb-item on" onclick="go('s1',this)"><span class="sb-dot" style="background:#5b8fcc"></span>01 무역계약 성립</div>
+  <div class="sb-item" onclick="go('s2',this)"><span class="sb-dot" style="background:#d4a84b"></span>02 청약의 종류</div>
+  <div class="sb-item" onclick="go('s3',this)"><span class="sb-dot" style="background:#52a87a"></span>03 인코텀즈 2020</div>
+  <div class="sb-item" onclick="go('s4',this)"><span class="sb-dot" style="background:#4bb8b0"></span>04 결제 용어</div>
+  <div class="sb-item" onclick="go('s5',this)"><span class="sb-dot" style="background:#9b74cc"></span>05 운송·보험 서류</div>
+  <div class="sb-item" onclick="go('s6',this)"><span class="sb-dot" style="background:#cc7a44"></span>06 계약 흐름·비교표</div>
+</nav>
+<main class="main">
+<div class="ph"><h2>무역용어 개념 정리</h2><p>청약과 승낙 · 인코텀즈 2020 · 결제·운송·보험 서류 핵심 용어</p></div>
+
+<!-- S1 -->
+<div class="sec" id="s1">
+  <div class="sec-title"><span class="num">01</span><h3>무역계약의 성립</h3><span class="zh">贸易合同 成立</span></div>
+  <div class="ib" style="margin-bottom:14px">무역계약은 <strong>의사의 합치</strong>가 있으면 성립한다. 낙성(諾成)·불요식(不要式) 계약으로 반드시 문서화할 필요는 없으나, 계약서는 증빙이므로 문서화 권장.</div>
+  <div class="grid grid2">
+    <div class="card">
+      <div class="ch"><span class="badge" style="background:var(--blue)">청약</span><div class="ct"><div class="ck">청약 / 오퍼</div><div class="ce">Offer / 发盘·报盘·报价</div></div></div>
+      <div class="cb">청약자(发盘人)가 피청약자(受盘人)에게 일정 조건으로 계약을 체결하고 싶다는 <span class="hl">의사표시</span>.<br><br>오퍼 내용: 품명·품질·수량·가격·인도조건(인코텀즈)·결제조건 + 부수적으로 보험·포장·클레임 조건.
+      <div class="ex">형식: 서신, 팩스, 이메일, 청약서(报盘单 / Offer Sheet)</div></div>
+    </div>
+    <div class="card">
+      <div class="ch"><span class="badge" style="background:var(--green)">승낙</span><div class="ct"><div class="ck">승낙</div><div class="ce">Acceptance / 接受</div></div></div>
+      <div class="cb">피청약자가 청약자의 청약에 따라 계약 성립을 목적으로 행하는 <span class="hl">동의의 의사표시</span>.<br><br>요건: <strong>절대적·무조건적 수락</strong>(absolute and unconditional).<br>효력: 승낙이 발효되면 <span class="hl">계약 성립</span> → 취소 불가.<br>방법: 서면·구두 모두 가능.</div>
+    </div>
+    <div class="card">
+      <div class="ch"><span class="badge" style="background:var(--muted)">비교</span><div class="ct"><div class="ck">취소 vs 철회</div><div class="ce">Revocation vs Withdrawal</div></div></div>
+      <div class="cb"><span class="tag tb-offer">취소 撤销</span> 원칙적으로 <span class="hl">불가</span><br><br><span class="tag tb-doc">철회 撤回</span> 청약의 의사표시가 상대방에게 <span class="hl">도달하기 전</span> 또는 동시에 철회 의사표시가 도달한 경우 가능</div>
+    </div>
+    <div class="card">
+      <div class="ch"><span class="badge" style="background:var(--muted)">승낙</span><div class="ct"><div class="ck">승낙의 철회</div><div class="ce">Withdrawal of Acceptance</div></div></div>
+      <div class="cb">승낙 통지가 청약자에게 도달하기 <span class="hl">전</span> 또는 <span class="hl">동시에</span> 철회 의사표시가 도달하면 철회 가능.<br><br>승낙이 발효되면 계약이 성립 → <span class="hl">취소 불가</span>.</div>
+    </div>
+  </div>
+</div>
+
+<!-- S2 -->
+<div class="sec" id="s2">
+  <div class="sec-title"><span class="num">02</span><h3>청약의 종류</h3><span class="zh">发盘의 분류</span></div>
+  <div class="grid">
+    <div class="card">
+      <div class="ch"><span class="badge" style="background:var(--acc)">확정</span><div class="ct"><div class="ck">확정청약</div><div class="ce">Firm Offer / 实盘 shípán</div></div></div>
+      <div class="cb">청약자가 피청약자에게 매매조건을 구체적으로 제시하여 판매·구매하겠다는 <span class="hl">확정적 의사표시</span>.<br><br>조건: <strong>확정적·취소불능</strong> 표시가 있거나, <strong>승낙 유효기간</strong>이 정해져 있고 그 기간 내 상대방이 승낙하면 계약 성립.</div>
+    </div>
+    <div class="card">
+      <div class="ch"><span class="badge" style="background:var(--muted)">불확정</span><div class="ct"><div class="ck">불확정청약</div><div class="ce">Free Offer / 虚盘 xūpán</div></div></div>
+      <div class="cb">승낙의 유효기간·확정적·취소불능 표시가 <span class="hl">없는</span> 청약. 상대방의 승낙을 받기 전까지 <span class="hl">일방적으로 변경·철회</span> 가능.
+      <div class="ex">조건부청약(conditional offer)도 불확정청약에 속함<br>· offer subject to prior sale (선착순매매조건부)<br>· offer subject to our final confirmation (매도인최종확인조건부)</div></div>
+    </div>
+    <div class="card">
+      <div class="ch"><span class="badge" style="background:var(--red)">수정</span><div class="ct"><div class="ck">반대청약 / 카운터 오퍼</div><div class="ce">Counter Offer / 还盘 huánpán</div></div></div>
+      <div class="cb">오퍼를 받은 측이 조건에 동의하지 않고 제시하는 <span class="hl">다른 조건의 새로운 오퍼</span>.<br><br>원청약(original offer)에 수정을 가한 것. 반대청약이 제시되면 원청약은 소멸.</div>
+    </div>
+    <div class="card">
+      <div class="ch"><span class="badge" style="background:var(--blue)">발행주체</span><div class="ct"><div class="ck">매도청약 vs 매수청약</div><div class="ce">Selling Offer vs Buying Offer</div></div></div>
+      <div class="cb"><span class="tag tb-offer">매도청약</span> 매도인 발행 — 卖方报盘 / selling offer / 판매청약<br><br><span class="tag tb-doc">매수청약</span> 매수인 발행 — 买方报盘 / buying offer / 매입청약
+      <div class="ex">발행지: 국내발행(domestic offer) / 해외발행(overseas offer)</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- S3 -->
+<div class="sec" id="s3">
+  <div class="sec-title"><span class="num">03</span><h3>인코텀즈 2020</h3><span class="zh">国际贸易术语解释通则</span></div>
+  <div class="ib" style="margin-bottom:10px"><strong>정의</strong>: 국제무역 정형거래조건(FOB, CIF…)을 해석하는 규칙. 국제상업회의소(ICC)가 1936년 제정 → 현재 2020 버전.<br><strong>강제성 없음</strong>: 계약 시 쌍방 협의로 적용 · 계약서에 명시 필요.</div>
+  <div class="ib blue" style="margin-bottom:14px"><strong>기본 원칙</strong><br>① 위험의 이전: 물품 인도 시점에서 위험도 이전 (C그룹 예외)<br>② 통관: 수출통관→수출자 / 수입통관→수입자 (예외: EXW·DDP)<br>③ 보험 의무: <strong>CIP</strong>(최대담보 ICC(A)) · <strong>CIF</strong>(최소담보 ICC(C)) 두 가지뿐<br>④ 모든 운송 적용(7종): EXW FCA CPT CIP DAP DPU DDP<br>⑤ 해상·재래화물 전용(4종): FAS FOB CFR CIF<br>⑥ C그룹: 위험이전(선적지) ≠ 비용이전(목적지) — 두 분기점</div>
+  <div class="inco-g">
+    <div class="ic"><div class="ia">EXW</div><div class="in">공장인도조건</div><div class="iz">工厂交货 / Ex-Works</div><div class="itags"><span class="itag t-all">모든운송</span><span class="itag t-m">매도인최소의무</span></div><div class="ik">매도인 작업장 인도. 매수인이 수출·수입통관 <strong>모두</strong> 담당.</div></div>
+    <div class="ic"><div class="ia">FCA</div><div class="in">운송인인도조건</div><div class="iz">货交承运人 / Free Carrier</div><div class="itags"><span class="itag t-all">모든운송</span></div><div class="ik">선적지 협의 장소에서 매수인 지정 운송인에게 인도. 수출통관: 매도인.</div></div>
+    <div class="ic"><div class="ia">CPT</div><div class="in">운송비지급인도조건</div><div class="iz">运费付至 / Carriage Paid To</div><div class="itags"><span class="itag t-all">모든운송</span></div><div class="ik">운송인 인도 시 위험 이전, 목적지까지 운송비 매도인 부담. <strong>비용≠위험</strong></div></div>
+    <div class="ic"><div class="ia">CIP</div><div class="in">운송비보험료지급인도조건</div><div class="iz">运费保险费付至</div><div class="itags"><span class="itag t-all">모든운송</span><span class="itag t-i">보험의무</span></div><div class="ik">CPT + 보험료 매도인 부담. <strong>최대담보 ICC(A)</strong>로 부보. (2020 개정)</div></div>
+    <div class="ic"><div class="ia">FAS</div><div class="in">선측인도조건</div><div class="iz">船边交货 / Free Alongside Ship</div><div class="itags"><span class="itag t-sea">해상전용</span></div><div class="ik">선적항의 선박 옆에 놓아두면 위험·비용 이전. 매수인 운송인이 적재.</div></div>
+    <div class="ic"><div class="ia">FOB</div><div class="in">본선인도조건</div><div class="iz">船上交货 / Free On Board</div><div class="itags"><span class="itag t-sea">해상전용</span></div><div class="ik">본선 적재 시 위험·비용 이전. 벌크화물 적합. 컨테이너엔 FCA 권장.</div></div>
+    <div class="ic"><div class="ia">CFR</div><div class="in">운임포함인도조건</div><div class="iz">成本加运费 / Cost and Freight</div><div class="itags"><span class="itag t-sea">해상전용</span></div><div class="ik">FOB + 목적항까지 운임 매도인 부담. 보험은 매수인. <strong>비용≠위험</strong></div></div>
+    <div class="ic"><div class="ia">CIF</div><div class="in">운임보험료포함인도조건</div><div class="iz">成本加运费加保险费</div><div class="itags"><span class="itag t-sea">해상전용</span><span class="itag t-i">보험의무</span></div><div class="ik">CFR + 보험료 매도인 부담. <strong>최소담보 ICC(C)</strong>로 부보. 매수인을 피보험자로.</div></div>
+    <div class="ic"><div class="ia">DAP</div><div class="in">도착지인도조건</div><div class="iz">目的地交货 / Delivered At Place</div><div class="itags"><span class="itag t-all">모든운송</span><span class="itag t-d">D그룹</span></div><div class="ik">양하지 지정 장소에서 위험·비용 이전. 매도인: 수출통관 / 매수인: 수입통관.</div></div>
+    <div class="ic"><div class="ia">DPU</div><div class="in">도착지양하인도조건</div><div class="iz">卸货地交货</div><div class="itags"><span class="itag t-all">모든운송</span><span class="itag t-d">D그룹</span></div><div class="ik">DAP + <strong>매도인의 양하 의무</strong> 추가. 운송수단에서 내린 후 인도.</div></div>
+    <div class="ic"><div class="ia">DDP</div><div class="in">관세지급인도조건</div><div class="iz">完税后交货 / Delivered Duty Paid</div><div class="itags"><span class="itag t-all">모든운송</span><span class="itag t-d">D그룹</span><span class="itag t-m">매도인최대의무</span></div><div class="ik">매도인이 목적지까지 모든 비용·수출입통관 담당. 매수인 최소의무.</div></div>
+  </div>
+</div>
+
+<!-- S4 -->
+<div class="sec" id="s4">
+  <div class="sec-title"><span class="num">04</span><h3>결제 · 서류 용어</h3><span class="zh">결제수단 · 무역서류</span></div>
+  <div class="grid">
+    <div class="card">
+      <div class="ch"><span class="badge" style="background:var(--acc)">결제</span><div class="ct"><div class="ck">신용장</div><div class="ce">Letter of Credit (L/C)</div><div class="cz">信用证 xìnyòngzhèng</div></div></div>
+      <div class="cb">매도인이 신용장 조건에 맞는 서류를 은행에 제시 시, <span class="hl">은행이 매수인 대신 대금 결제</span>하겠다는 은행의 조건부 지급 확약서.
+      <div class="ex"><strong>취소불능 신용장(Irrevocable Credit / 不可撤销信用证)</strong><br>모든 당사자 합의 없이는 내용 변경·취소 불가. UCP 600 제2조: 신용장은 명칭에 관계없이 취소불능.</div></div>
+    </div>
+    <div class="card">
+      <div class="ch"><span class="badge" style="background:var(--blue)">결제</span><div class="ct"><div class="ck">추심</div><div class="ce">Collection</div><div class="cz">托收 tuōshōu</div></div></div>
+      <div class="cb">환어음·수표 소지인이 자신의 거래 은행을 통해 지급인 소재지 은행에 어음을 송부하여 <span class="hl">대금을 지급 받는 행위</span>.</div>
+    </div>
+    <div class="card">
+      <div class="ch"><span class="badge" style="background:var(--teal)">서류</span><div class="ct"><div class="ck">환어음</div><div class="ce">Bill of Exchange (B/E) / Draft</div><div class="cz">汇票 huìpiào</div></div></div>
+      <div class="cb">무역거래에서 대금청구를 위한 서류. <span class="hl">누가·누구에게·얼마를·언제까지 지불하라</span>고 지시하는 매도인의 지급 지시서.<br><br><span class="tag tb-offer">발행인</span><span class="tag tb-offer">지급인</span><span class="tag tb-offer">수취인</span> 명시<br><br>추심에서 지급인 = <strong>매수인</strong><br>신용장에서 지급인 = <strong>은행</strong>
+      <div class="ex"><strong>일람불환어음(sight draft / 即期汇票)</strong>: 어음 제시와 동시에 지급인이 대금 지급</div></div>
+    </div>
+    <div class="card">
+      <div class="ch"><span class="badge" style="background:var(--purple)">서류</span><div class="ct"><div class="ck">견적송장 (PI)</div><div class="ce">Proforma Invoice</div><div class="cz">形式发票 xíngshì fāpiào</div></div></div>
+      <div class="cb">계약 전 매도인이 거래 내용을 기입한 <span class="hl">계약 전 견적서</span>. 양측 서명 후 법적 계약서 효력 있음.<br><br>PI 기반으로 매수인이 <strong>구매주문서(PO / 采购订单)</strong> 작성 · 매도인에게 송부.<br>계약 후에는 <strong>상업송장(CI)</strong>이 작성됨.</div>
+    </div>
+    <div class="card">
+      <div class="ch"><span class="badge" style="background:var(--teal)">서류</span><div class="ct"><div class="ck">상업송장 (CI)</div><div class="ce">Commercial Invoice</div><div class="cz">商业发票</div></div></div>
+      <div class="cb">송하인·수하인·물품명세·가격조건·결제방식·선적정보 기재.<br><br><span class="tag tb-doc">매매거래 명세서</span><span class="tag tb-doc">대금 청구서</span><span class="tag tb-doc">통관서류</span><span class="tag tb-doc">운송·보험계약 기초서류</span></div>
+    </div>
+    <div class="card">
+      <div class="ch"><span class="badge" style="background:var(--green)">서류묶음</span><div class="ct"><div class="ck">선적서류</div><div class="ce">Shipment Documents</div><div class="cz">装运单据</div></div></div>
+      <div class="cb">물품대금을 지급 받기 위해 전달되는 <span class="hl">모든 서류의 총칭</span>.<br><br><span class="tag tb-doc">상업송장</span><span class="tag tb-doc">포장명세서</span><span class="tag tb-doc">운송서류</span><span class="tag tb-doc">보험서류</span><span class="tag tb-doc">원산지증명서</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- S5 -->
+<div class="sec" id="s5">
+  <div class="sec-title"><span class="num">05</span><h3>운송 서류 · 보험</h3><span class="zh">运输单据 · 货物保险</span></div>
+  <div class="grid">
+    <div class="card">
+      <div class="ch"><span class="badge" style="background:var(--acc)">★ 핵심</span><div class="ct"><div class="ck">선하증권</div><div class="ce">Bill of Lading (B/L)</div><div class="cz">(海运)提单 tídān</div></div></div>
+      <div class="cb">운송 서류 중 가장 중요. 운송인(선사·포워더)이 발행.
+      <div class="ex"><strong>3대 기능</strong><br><span class="tag tb-doc">화물수취증</span> 운송인이 화물 수령한 것을 증명<br><span class="tag tb-doc">운송계약서</span> 운송인과 송하인 간 운송계약 증명<br><span class="tag tb-doc">권리증권</span> 화물 소유권 증명 — <strong>이서(배서)</strong>를 통해 매매 가능<br><br>수하인이 화물 인수 시 원본 필요</div></div>
+    </div>
+    <div class="card">
+      <div class="ch"><span class="badge" style="background:var(--blue)">운송</span><div class="ct"><div class="ck">기타 운송서류</div></div></div>
+      <div class="cb"><span class="tag tb-offer">SWB</span> <strong>해상화물운송장</strong>(Sea Waybill / 海运单)<br>해상운송계약·화물 수취 증빙<br><br><span class="tag tb-offer">AWB</span> <strong>항공화물운송장</strong>(Air Waybill / 空运单)<br>항공운송계약·화물 수취 증빙<br><br><span class="tag tb-offer">CTD</span> <strong>복합운송서류</strong>(Combined Transport Documents / 多式联运单据)<br>두 종류 이상 운송수단(트럭·선박·항공기·철도) 이용 복합운송 시 발행</div>
+    </div>
+    <div class="card">
+      <div class="ch"><span class="badge" style="background:var(--purple)">보험</span><div class="ct"><div class="ck">적하보험</div><div class="ce">Cargo Insurance</div><div class="cz">货物保险</div></div></div>
+      <div class="cb">화물을 보험 목적물로 하는 보험.<div class="ex">CIF·CIP 조건에서만 매도인 보험 가입 의무. 나머지 조건은 위험 부담 측이 가입.</div></div>
+    </div>
+    <div class="card">
+      <div class="ch"><span class="badge" style="background:var(--purple)">보험약관</span><div class="ct"><div class="ck">협회적하약관 (ICC)</div><div class="ce">Institute Cargo Clauses</div><div class="cz">协会货物保险条款</div></div></div>
+      <div class="cb">런던보험자협회(IUA)가 정한 해상적하보험 보상 범위 약관.
+      <div class="ex"><span class="tag tb-ins">ICC(A)</span> 최대담보 — All risks <strong>(CIP 조건 사용)</strong><br><span class="tag tb-ins">ICC(B)</span> 중간담보<br><span class="tag tb-ins">ICC(C)</span> 최소담보 — Named perils <strong>(CIF 조건 사용)</strong></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- S6 -->
+<div class="sec" id="s6">
+  <div class="sec-title"><span class="num">06</span><h3>계약 진행 순서 · 비교표</h3><span class="zh">계약 Flow · 인코텀즈 비교</span></div>
+  <div class="card" style="margin-bottom:14px">
+    <div class="ch"><span class="badge" style="background:var(--green)">흐름</span><div class="ct"><div class="ck">무역계약 표준 프로세스</div></div></div>
+    <div class="cb">
+      <div class="flow"><div class="fs">매수인<br>가격문의</div><span class="fa">→</span><div class="fs">매도인<br>오퍼 발송</div><span class="fa">→</span><div class="fs">매도인<br>PI 작성·발송</div><span class="fa">→</span><div class="fs">매수인<br>PO 발송</div><span class="fa">→</span><div class="fs">매도인<br>주문확인서</div><span class="fa">→</span><div class="fs" style="border-color:var(--acc);color:var(--acc)">계약 성립</div></div>
+      <div class="ex" style="margin-top:10px"><strong>PI</strong>(견적송장) → <strong>PO</strong>(구매주문서) → <strong>주문확인서</strong> → <strong>CI</strong>(상업송장) 순으로 발행</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ch"><span class="badge" style="background:var(--acc)">비교표</span><div class="ct"><div class="ck">인코텀즈 2020 조건별 핵심 비교</div></div></div>
+    <div class="cb" style="padding:0;overflow-x:auto">
+      <table class="tbl">
+        <tr><th>조건</th><th>운송</th><th>위험이전 시점</th><th>수출통관</th><th>수입통관</th><th>보험의무</th></tr>
+        <tr><td class="lb">EXW</td><td>전체</td><td>매도인 공장</td><td>매수인</td><td>매수인</td><td>매수인</td></tr>
+        <tr><td class="lb">FCA</td><td>전체</td><td>운송인 인도 시</td><td>매도인</td><td>매수인</td><td>매수인</td></tr>
+        <tr><td class="lb">CPT</td><td>전체</td><td>운송인 인도 시</td><td>매도인</td><td>매수인</td><td>매수인</td></tr>
+        <tr><td class="lb">CIP</td><td>전체</td><td>운송인 인도 시</td><td>매도인</td><td>매수인</td><td style="color:var(--purple)">매도인 ICC(A)</td></tr>
+        <tr><td class="lb">FAS</td><td>해상</td><td>선박 옆</td><td>매도인</td><td>매수인</td><td>매수인</td></tr>
+        <tr><td class="lb">FOB</td><td>해상</td><td>본선 적재 시</td><td>매도인</td><td>매수인</td><td>매수인</td></tr>
+        <tr><td class="lb">CFR</td><td>해상</td><td>본선 적재 시</td><td>매도인</td><td>매수인</td><td>매수인</td></tr>
+        <tr><td class="lb">CIF</td><td>해상</td><td>본선 적재 시</td><td>매도인</td><td>매수인</td><td style="color:var(--purple)">매도인 ICC(C)</td></tr>
+        <tr><td class="lb">DAP</td><td>전체</td><td>목적지 도착</td><td>매도인</td><td>매수인</td><td>의무 없음</td></tr>
+        <tr><td class="lb">DPU</td><td>전체</td><td>양하 완료 후</td><td>매도인</td><td>매수인</td><td>의무 없음</td></tr>
+        <tr><td class="lb">DDP</td><td>전체</td><td>목적지 도착</td><td>매도인</td><td>매도인</td><td>의무 없음</td></tr>
+      </table>
+      <div style="padding:10px 14px;font-size:11px;color:var(--muted)">※ CPT·CIP·CFR·CIF는 위험이전(선적지) ≠ 비용이전(목적지) — 두 분기점 보유</div>
+    </div>
+  </div>
+</div>
+
+</main>
+</div>
+<script>
+function toggleSb(){document.getElementById('sb').classList.toggle('open');document.getElementById('ov').classList.toggle('open');}
+function go(id,el){document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'});document.querySelectorAll('.sb-item').forEach(e=>e.classList.remove('on'));el.classList.add('on');document.getElementById('sb').classList.remove('open');document.getElementById('ov').classList.remove('open');}
+window.addEventListener('scroll',()=>{const ss=['s1','s2','s3','s4','s5','s6'];const its=document.querySelectorAll('.sb-item');let cur='';ss.forEach(id=>{const el=document.getElementById(id);if(el&&window.scrollY>=el.offsetTop-130)cur=id;});its.forEach((it,i)=>{it.classList.toggle('on',ss[i]===cur);});},{passive:true});
+</script>
+</body>
+</html>
